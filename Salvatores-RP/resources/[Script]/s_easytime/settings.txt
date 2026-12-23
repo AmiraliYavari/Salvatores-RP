@@ -1,0 +1,1 @@
+{"weather":"CLOUDS","freeze":false,"instantweather":false,"hours":15,"instanttime":false,"dynamic":true,"tsunami":false,"mins":25,"blackout":false,"weathermethod":"game","timemethod":"game"}

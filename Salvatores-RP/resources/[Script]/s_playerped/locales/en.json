@@ -1,0 +1,22 @@
+{
+    "command_setped": "Give a designated ped to a player",
+    "command_pedmenu": "Ped Haye Shoma Ra Neshan Midahad",
+    "playerid": "Player Id",
+    "pedmodel": "Ped Model",
+    "invalidplayerid": "Player Online Nist",
+    "invalidmodel": "Ped Mored Nazard Vojod Nadard",
+    "pedoptions": "Ped Managment",
+    "player": "Player",
+    "option": "Option",
+    "giveped": "Add Ped",
+    "removeped": "Remove Ped",
+    "resetped": "Reset Ped",
+    "resetped_description": "برای برگشت به حالت عادی اینجا کلیک کنید",
+    "nopeds": "Shoma Hich Ped Nadarid!",
+    "nopeds2": "پلیر مورد نظر هیچ پدی ندارد برای حذف",
+    "defaultped": " پد انتخاب شده ✅",
+    "setdefault": " برای نتظیم این پد کلیک کنید ",
+    "playerdefault": "این پد، پد پیش‌فرض بازیکن است",
+    "yourpeds": "Peds",
+    "removepedplayer": "%s - %s"
+}

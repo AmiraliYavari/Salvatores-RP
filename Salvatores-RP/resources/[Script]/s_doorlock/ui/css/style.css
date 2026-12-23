@@ -1,0 +1,542 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300&display=swap");
+
+:root {
+  --color-acent: rgb(133 14 73 / 95%);
+  --color-danger: #ff223f;
+  --cubic: cubic-bezier(0, 0.53, 0.11, 0.995);
+}
+
+*::-webkit-scrollbar-track {
+  border: none;
+}
+
+*::-webkit-scrollbar {
+  width: 0.42vh;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(235, 235, 235, 0.753);
+  border-radius: 1vh;
+}
+
+body {
+  font-family: "Bebas Neue";
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+
+.management {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+  height: 70vh;
+  width: 120vh;
+  background: #161616;
+  border-radius: 1vh;
+  box-shadow: 0 0 4vh rgba(0, 0, 0, 0.4117647059);
+  border: 0.1vh solid rgba(255, 255, 255, 0.0784313725) unset;
+  padding: 2vh;
+}
+.management .header {
+  height: 4.5vh;
+  gap: 2vh;
+}
+.management .header .title {
+  text-shadow: 0 0 5vh rgba(255, 255, 255, 0.7607843137);
+  color: #ffffff;
+  height: 100%;
+  padding: 0.5vh 0.5vh;
+  border-radius: 1vh;
+  font-size: 2vh;
+  border: 0.1vh solid rgba(255, 255, 255, 0.1215686275);
+  background-color: var(--color-acent);
+  font-family: "Quicksand";
+  text-transform: uppercase;
+  font-weight: 300;
+  letter-spacing: 0.3vh;
+  width: 100%;
+  box-shadow: 0 0 2vh var(--color-acent);
+}
+.management .header .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8vh 0.5vh;
+  background: rgba(255, 255, 255, 0.1215686275);
+  color: white;
+  border-radius: 0.5vh;
+  font-size: 1.8vh;
+  cursor: pointer;
+  transition: 0.5s var(--cubic) all;
+  width: 15vh;
+  height: 100%;
+  border: 0.1vh solid rgba(255, 255, 255, 0.1215686275);
+  box-shadow: 0 0 2vh rgba(255, 255, 255, 0.1215686275);
+}
+.management .header .button i {
+  margin-right: 1vh;
+}
+.management .header .button img {
+  margin-right: 1vh;
+  margin-bottom: 0.5vh;
+  height: 2.5vh;
+  filter: invert(1);
+}
+.management .header .button:hover {
+  background: rgba(255, 255, 255, 0.1843137255);
+  transform: scale(1.1);
+}
+.management .content {
+  height: 59.8vh;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1vh;
+  margin-top: 1.7vh;
+  padding: 0.5vh;
+}
+.management .content .search-items {
+  background-color: rgba(255, 255, 255, 0.1843137255);
+  border-radius: 0.5vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border: none;
+  transition: 0.5s var(--cubic) all;
+  line-height: 2.3vh;
+  padding-left: 1vh;
+  font-size: 2vh;
+  color: rgb(199, 199, 199);
+  width: 114vh;
+  margin-left: 0.4vh;
+  margin-top: 0.5vh;
+  margin-bottom: 0.8vh;
+}
+.management .content .search-items input {
+  font-family: "QuickSand";
+  background: transparent;
+  padding: 1vh 1vh;
+  font-size: 1.5vh;
+  box-shadow: none;
+  color: rgb(232, 232, 232);
+}
+.management .content .search-items input:focus {
+  background-color: transparent;
+  border-color: transparent;
+}
+.management .content .search-items input:focus-visible {
+  background-color: transparent;
+  border-color: transparent;
+}
+.management .content .search-items input::-moz-placeholder {
+  color: rgb(199, 199, 199);
+}
+.management .content .search-items input::placeholder {
+  color: rgb(199, 199, 199);
+}
+.management .content .doors-list {
+  overflow-y: scroll;
+  overflow-x: hidden;
+  height: 53vh;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(180deg, black 92%, transparent);
+}
+.management .content .doors-list .doors-admin {
+  border-spacing: 0.3vh;
+  border-collapse: separate;
+  table-layout: fixed;
+}
+.management .content .doors-list .doors-admin thead th {
+  background-color: rgba(0, 0, 0, 0.4117647059);
+  padding: 0.5vh 1vh;
+  font-size: 1.3vh;
+  font-family: "Quicksand";
+  text-transform: uppercase;
+  color: white;
+}
+.management .content .doors-list .doors-admin tbody tr td {
+  border: 0.1vh solid transparent;
+  color: white;
+  font-family: "QuickSand";
+  font-size: 1.4vh;
+}
+.management .content .doors-list .doors-admin tbody tr {
+  background-color: rgba(255, 255, 255, 0.096);
+}
+.management .content .doors-list .doors-admin tbody td {
+  -webkit-user-select: text;
+     -moz-user-select: text;
+          user-select: text;
+  padding: 0.5vh;
+}
+.management .content .doors-list .doors-admin tbody .btn-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1215686275);
+  color: white;
+  border-radius: 0.5vh;
+  font-size: 1.3vh;
+  cursor: pointer;
+  transition: 0.5s var(--cubic) all;
+  width: -moz-fit-content;
+  width: fit-content;
+  min-width: 3vh;
+  height: 3vh;
+  border: 0.1vh solid rgba(255, 255, 255, 0.1215686275);
+  box-shadow: 0 0 2vh rgba(255, 255, 255, 0.1215686275);
+  margin-right: 1vh;
+}
+.management .content .doors-list .doors-admin tbody .btn-action:hover {
+  background: rgba(255, 255, 255, 0.1843137255);
+  transform: scale(1.1);
+}
+
+.modals .c-modal {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.9) 100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+.modals .c-modal .option {
+  display: flex;
+  align-items: center;
+  height: -moz-fit-content;
+  height: fit-content;
+  background-color: rgba(255, 255, 255, 0.8117647059);
+  border-radius: 0.5vh;
+  color: black;
+  border: 0.1vh solid white;
+  font-size: 2.2vh;
+  transition: 0.2s var(--cubic) all;
+  margin: 0 0.5vh;
+  padding: 0 2vh;
+}
+.modals .c-modal .option .active {
+  letter-spacing: 0.1vh;
+  border: 0.1vh solid rgba(255, 255, 255, 0.1215686275);
+  background-color: var(--color-acent);
+  box-shadow: 0 0 2vh var(--color-acent);
+  color: white;
+}
+.modals .c-modal .option:hover {
+  letter-spacing: 0.1vh;
+  background: #ffffff;
+}
+.modals .c-modal .option span {
+  margin-left: 0.5vh;
+}
+.modals .c-modal .option i {
+  font-size: 2vh;
+}
+.modals .c-modal .modal-block {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modals .c-modal .modal-block .modal-content {
+  width: -moz-max-content;
+  width: max-content;
+  background: #161616;
+  border-radius: 10px;
+  overflow: hidden;
+  border: unset;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.4117647059);
+  border: 1px solid rgba(255, 255, 255, 0.0784313725);
+  max-height: 85%;
+}
+.modals .c-modal .modal-block .modal-content .modal-header {
+  border: unset;
+  padding: 1vh;
+  border: none;
+}
+.modals .c-modal .modal-block .modal-content .modal-header .title {
+  text-shadow: 0 0 5vh rgba(255, 255, 255, 0.7607843137);
+  color: #ffffff;
+  padding: 0.5vh 0.5vh;
+  border-radius: 1vh;
+  font-size: 2vh;
+  border: 0.1vh solid rgba(255, 255, 255, 0.1215686275);
+  background-color: var(--color-acent);
+  font-family: "Quicksand";
+  text-transform: uppercase;
+  font-weight: 300;
+  letter-spacing: 0.3vh;
+  width: -moz-max-content;
+  width: max-content;
+  box-shadow: 0 0 2vh var(--color-acent);
+}
+.modals .c-modal .modal-block .modal-content .modal-body {
+  padding: 2vh 3vh;
+  color: white;
+  overflow: auto;
+}
+.modals .c-modal .modal-block .modal-content .modal-body .form-control {
+  font-family: "QuickSand";
+  font-weight: 700;
+}
+.modals .c-modal .modal-block .modal-content .modal-body .separator {
+  margin-top: 2vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid #5a5a5a;
+  font-size: 1.3vw;
+}
+.modals .c-modal .modal-block .modal-content .modal-footer {
+  margin-top: 1vh;
+  border-top: unset;
+  background: rgba(255, 255, 255, 0.12);
+  justify-content: space-between;
+  border-top: 0.1vh rgba(255, 255, 255, 0.27);
+}
+.modals .c-modal .modal-block .modal-content .modal-footer .btn-modal {
+  font-family: "Quicksand";
+  text-transform: uppercase;
+  padding: 0.8vh 1vh;
+  border-radius: 0.5vh;
+  font-weight: 500;
+  background-color: rgba(255, 255, 255, 0.8274509804);
+  color: black;
+  border: unset;
+  font-size: 1.8vh;
+  transition: 0.5s var(--cubic) all;
+}
+.modals .c-modal .modal-block .modal-content .modal-footer .btn-modal:focus-visible {
+  box-shadow: unset;
+  border: unset;
+  outline: unset;
+}
+.modals .c-modal .modal-block .modal-content .modal-footer .btn-modal:hover {
+  background-color: #fff;
+}
+.modals .c-modal .modal-block .modal-content .modal-footer .btn-cancel {
+  font-family: "Quicksand";
+  text-transform: uppercase;
+  padding: 0.8vh 1vh;
+  border-radius: 5px;
+  font-weight: 500;
+  background-color: rgba(0, 0, 0, 0.38);
+  color: white;
+  border: unset;
+  font-size: 1.8vh;
+  transition: 0.5s var(--cubic) all;
+  cursor: pointer;
+}
+.modals .c-modal .modal-block .modal-content .modal-footer .btn-cancel:hover {
+  background-color: #000000;
+}
+.modals .c-modal .box-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(157, 157, 157, 0.1294117647);
+  border: 0.1vh solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  /* width: 100%; */
+  color: white !important;
+  padding: 1vh 1vh;
+  height: unset;
+  outline: unset;
+  font-family: "Quicksand";
+  transition: 0.3s ease-in-out all;
+  border-radius: 0.5vh;
+  font-size: 1.5vh;
+}
+.modals .c-modal .box-option i {
+  margin-right: 1vh;
+  color: rgb(109, 109, 109);
+}
+.modals .c-modal .box-option input {
+  background: none;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  color: white !important;
+  border: none;
+  outline: none;
+  font-size: 1.5vh;
+  transition: 0.3s ease-in-out all;
+}
+.modals .c-modal .box-option input::-webkit-outer-spin-button, .modals .c-modal .box-option input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.modals .c-modal .box-option input:hover,
+.modals .c-modal .box-option input:focus {
+  opacity: 1.1;
+}
+.modals .create-door .desc {
+  font-size: 1.3vh;
+  font-family: "QuickSand";
+  color: rgb(175, 175, 175);
+}
+.modals .create-door .info {
+  background: rgba(128, 128, 128, 0.2);
+  border-radius: 0.5vh;
+  padding: 2vh 0;
+}
+.modals .create-door .btn-cont {
+  display: flex;
+  align-items: end;
+  justify-content: flex-end;
+}
+.modals .create-door .btn-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 0.1vh solid rgba(255, 255, 255, 0.2);
+  outline: none;
+  color: white;
+  font-size: 1.3vh;
+  transition: 0.5s var(--cubic) all;
+  border-radius: 0.5vh;
+  font-family: "Quicksand";
+  text-transform: uppercase;
+  padding: 10px;
+  cursor: pointer;
+  gap: 0.5vh;
+}
+.modals .create-door .btn-add:hover {
+  opacity: 0.7;
+}
+.modals .create-door .groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vh;
+}
+.modals .create-door .groups .group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(157, 157, 157, 0.1294117647);
+  border: 0.1vh solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  padding: 1vh 1.5vh;
+  border-radius: 0.5vh;
+  font-size: 1.9vh;
+}
+.modals .create-door .groups .group input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 3vh;
+  width: 4vh;
+  background: rgba(255, 255, 255, 0.05);
+  border: 0.1vh solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.4vh;
+  color: white;
+  font-size: 1.5vh;
+  outline: none;
+  font-family: "Quicksand";
+  margin-left: 1.5vh;
+}
+.modals .create-door .groups .group input::-webkit-outer-spin-button, .modals .create-door .groups .group input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.modals .create-door .groups .group .btn-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.5vh;
+  width: 2.5vh;
+  background: rgb(120, 0, 0);
+  border-radius: 0.4vh;
+  border: 0.1vh solid rgba(255, 255, 255, 0.2);
+  font-size: 1.2vh;
+  cursor: pointer;
+  transition: 0.2s var(--cubic) all;
+}
+.modals .create-door .groups .group .btn-remove:hover {
+  transform: scale(0.95);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+}
+.checkbox .switch {
+  position: relative;
+  display: inline-block;
+  width: 4.1vh;
+  height: 1.9vh;
+}
+.checkbox .switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.checkbox .switch input:checked + .slider {
+  background-color: #01b073;
+}
+.checkbox .switch input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+.checkbox .switch input:checked + .slider:before {
+  transform: translateX(2.2vh);
+}
+.checkbox .slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgb(45, 45, 45);
+  transition: 0.4s;
+}
+.checkbox .slider:before {
+  position: absolute;
+  content: "";
+  height: 1.3vh;
+  width: 1.3vh;
+  left: 0.3vh;
+  bottom: 0.3vh;
+  background-color: white;
+  transition: 0.4s;
+}
+.checkbox .slider.round {
+  border-radius: 34px;
+}
+.checkbox .slider.round:before {
+  border-radius: 50%;
+}
+
+.fade-enter-active, .fade-leave-active {
+  opacity: 1;
+  transition: all 0.5s cubic-bezier(0.55, 0.085, 0.68, 0.53);
+}
+
+.fade-enter, .fade-leave-to {
+  opacity: 0;
+}
+
+.fade-item-enter-active, .fade-item-leave-active {
+  opacity: 1;
+  transition: opacity 0.3s, transform 0.2s;
+  transform: scale(1);
+}
+
+.fade-item-enter, .fade-item-leave-to {
+  opacity: 0;
+  transform: scale(0.8);
+}/*# sourceMappingURL=style.css.map */

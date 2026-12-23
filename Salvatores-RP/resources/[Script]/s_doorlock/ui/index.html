@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+    <head>
+        <title>Salvatores Doors</title>
+        <link rel="stylesheet" href="./assets/animate.min.css"/>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+        <link href="./assets/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./css/style.css"/>
+    </head>
+    <body>
+        <div id="app" v-if="visible">
+            <transition name="fade">
+                <section class="management" v-if="doorsPanel.visible">
+                    <div class="header d-flex align-items-center justify-content-start">
+                        <div class="title">
+                            {{ translations.doorsManage || 'Doors Manage' }}
+                        </div>
+                        <div class="button" @click="createDoor()">
+                            <img src="./assets/add.svg">
+                            <span>{{ translations.createDoor || 'Create Door' }}</span>
+                        </div>
+                    </div>
+                    <div class="content">
+                        <div class="search-items">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input
+                                type="text"
+                                class="form-control w-100"
+                                :placeholder="translations.search || 'Search'"
+                                style="border: none;"
+                                v-model="search.value"
+                            />
+                        </div>
+        
+                        <div class="doors-list">
+                            <table class="w-100 doors-admin doors-table">
+                                <thead>
+                                    <tr>
+                                        <th>{{ translations.name || 'Name' }}</th>
+                                        <th>{{ translations.type || 'Type' }}</th>
+                                        <th>{{ translations.state || 'State' }}</th>
+                                        <th style="width: 20vh; text-align: center;">{{ translations.actions || 'Actions' }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="(item, key) in doorsPanel.doors" v-if="item && item && isMatchingSearch(item)">
+                                        <td style = "text-transform: capitalize;">{{ item.name }} ({{ item.id }})</td>
+                                        <td style = "text-transform: capitalize;">{{item.type}}</td>
+                                        <td>{{ item.state == 0 ? (translations.open || 'Open') : (translations.closed || 'Closed') }}</td>
+                                        <td class="d-flex align-items-center justify-content-center">
+                                            <div class="btn-action" @click="markPosition(key)"><i class="fas fa-map-marker-alt"></i> </div>
+                                            <!-- <div class="btn-action" @click="editDoor(key)"><i class="fas fa-edit"></i> </div> -->
+                                            <div class="btn-action" @click="deleteDoor(key)" style="margin-right: 0 !important;"><i class="fas fa-trash"></i> </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </transition>
+
+            <div class="modals">
+                <transition name="fade">
+                    <div class="c-modal fadeIn create-door" v-if="creation.visible">
+                        <div class="modal-block">
+                            <div class="modal-content scale-in-2" style="width: 100vh">
+                                <div class="modal-header">
+                                    <h2 class="title">{{translations.createDoor || 'Create Door'}}</h2>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row mb-4">
+                                        <div class="col-6">
+                                            <h5>{{translations.name || 'Name'}}</h5>
+                                            <input type="text" class="form-control w-100" :placeholder="translations.namePlaceholder || 'Name'" v-model="creation.name">
+                                        </div>
+                                        <div class="col-6">
+                                            <h5>{{translations.distance || 'Distance'}}</h5>
+                                            <input type="number" class="form-control w-100" :placeholder="translations.distancePlaceholder || 'Distance (0 - 100)'" v-model="creation.distance">
+                                        </div>
+                                    </div>
+                                    <div class="row mb-4 mt-2">
+                                        <div class="col-12">
+                                            <h5>{{translations.autolock || 'Autolock'}}</h5>
+                                            <input type="number" class="form-control w-100" min="0" max="100" :placeholder="translations.autolockPlaceholder || 'Time to lock door (Seconds)'" v-model="creation.autolock">
+                                        </div>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <h4 class="d-flex align-items-center">{{translations.groups || 'Groups'}}
+                                            <div class="checkbox ms-2">
+                                                <label class="switch">
+                                                    <input type="checkbox" v-model="creation.group.enabled">
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </h4>
+                                        <transition name="fade-item">
+                                            <div class="row" v-if="creation.group.enabled">
+                                                <div class="col-6">
+                                                    <h5>{{translations.name || 'Name'}}</h5>
+                                                    <input type="text" class="form-control w-100" :placeholder="translations.groupNamePlaceholder || 'Name of the group'" v-model="creation.group.name">
+                                                </div>
+                                                <div class="col-4">
+                                                    <h5>{{translations.grade || 'Grade'}}</h5>
+                                                    <input type="number" class="form-control w-100" v-model="creation.group.grade">
+                                                </div>
+                                                <div class="col-2 btn-cont">
+                                                    <div class="btn-add w-100" @click="addGroup('group')">
+                                                        <i class="fa-solid fa-plus"></i>
+                                                        {{translations.add || 'Add'}}
+                                                    </div>
+                                                </div>
+            
+                                                <div class="col-12 mt-4">
+                                                    <transition-group name="fade-item" tag="div" class="groups">
+                                                        <div class="group" v-for="item in creation.groups" :key="item.name">
+                                                            <div class="d-flex align-items-center">
+                                                                <span>{{item.name}}</span>
+                                                                <input type="number" min="0" max="100" v-model="item.grade">
+                                                            </div>
+                                                            <div class="btn-remove" @click="removeGroup(item.name, 'group')">
+                                                                <i class="fa-solid fa-trash"></i>
+                                                            </div>
+                                                        </div>
+                                                    </transition-group>
+                                                </div>
+                                            </div>
+                                        </transition>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <h4 class="d-flex align-items-center">{{translations.players || 'Players'}}
+                                            <div class="checkbox ms-2">
+                                                <label class="switch">
+                                                    <input type="checkbox" v-model="creation.player.enabled">
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </h4>
+                                        <transition name="fade-item">
+                                            <div class="row" v-if="creation.player.enabled">
+                                                <div class="col-10">
+                                                    <h5>{{translations.id || 'ID'}}</h5>
+                                                    <input type="number" class="form-control w-100" :placeholder="translations.idPlaceholder || 'ID of the player'" v-model="creation.player.identifier">
+                                                </div>
+                                                <div class="col-2 btn-cont">
+                                                    <div class="btn-add w-100" @click="addGroup('player')">
+                                                        <i class="fa-solid fa-plus"></i>
+                                                        {{translations.add || 'Add'}}
+                                                    </div>
+                                                </div>
+            
+                                                <div class="col-12 mt-4">
+                                                    <transition-group name="fade-item" tag="div" class="groups">
+                                                        <div class="group" v-for="item in creation.players" :key="item.identifier">
+                                                            <div class="d-flex align-items-center">
+                                                                <span>{{item.identifier}}</span>
+                                                            </div>
+                                                            <div class="btn-remove" @click="removeGroup(item.identifier, 'player')">
+                                                                <i class="fa-solid fa-trash"></i>
+                                                            </div>
+                                                        </div>
+                                                    </transition-group>
+                                                </div>
+                                            </div>
+                                        </transition>
+                                    </div>
+                                    <div class="mt-4">
+                                        <h4 class="d-flex align-items-center">
+                                            {{translations.passcode || 'Door passcode'}}
+                                            <div class="checkbox ms-2">
+                                                <label class="switch">
+                                                    <input type="checkbox" v-model="creation.passcode">
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </h4>
+                                        <transition name="fade-item">
+                                            <div class="box-option" v-if="creation.passcode">
+                                                <i class="fa-solid fa-hashtag"></i>
+                                                <input type="text" class="w-100" :placeholder="translations.passcodePlaceholder || 'Passcode'" v-model="creation.passcodeInput">
+                                            </div>
+                                        </transition>
+                                    </div>
+    
+                                    <div class="row mt-4">
+                                        <div class="col-6">
+                                            <h4>{{translations.locked || 'Locked'}}</h4>
+                                            <span class="desc">{{translations.lockedDesc || 'Description'}}</span>
+                                            <div class="checkbox mt-2">
+                                                <label class="switch">
+                                                    <input type="checkbox" v-model="creation.locked">
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <h4>{{translations.automatic || 'Automatic'}}</h4>
+                                            <span class="desc">{{translations.automaticDesc || 'Description'}}</span>
+                                            <div class="checkbox mt-2">
+                                                <label class="switch">
+                                                    <input type="checkbox" v-model="creation.automatic">
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 mt-4">
+                                            <h4>{{translations.double || 'Double'}}</h4>
+                                            <span class="desc">{{translations.doubleDesc || 'Description'}}</span>
+                                            <div class="checkbox mt-2">
+                                                <label class="switch">
+                                                    <input type="checkbox" v-model="creation.double">
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 mt-4">
+                                            <h4>{{translations.lockpick || 'Use lockpick'}}</h4>
+                                            <span class="desc">{{translations.lockpickDesc || 'Description'}}</span>
+                                            <div class="checkbox mt-2">
+                                                <label class="switch">
+                                                    <input type="checkbox" v-model="creation.lockpick">
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button class="btn-modal" @click="saveDoor">{{translations.save || 'Save'}}</button>
+                                    <button class="btn-cancel" @click="closeModal">{{translations.close || 'Close'}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </transition>
+            </div>
+        </div>
+    </body>
+    
+    <script src="./assets/jquery-3.4.1.min.js"></script>
+    <script src="./assets/vue@2.6.11"></script>
+    <script src="./app.js" type="text/javascript"></script>
+</html>

@@ -1,0 +1,5 @@
+RegisterCommand('billing', function()
+    Framework.UI.Menu.CloseAll()
+    OpenBillingMenu()
+end, false)
+RegisterKeyMapping('billing', 'Open Billing', 'keyboard', Config.OpenBillingKey)

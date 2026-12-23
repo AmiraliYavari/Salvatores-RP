@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title></title>
+  <link rel="stylesheet" type="text/css" href="./plugin/notie.min.css" />
+  <link rel="stylesheet" href="./css/style.min.css" />
+  <link rel="stylesheet" href="./plugin/slick-loader.min.css" />
+  <script src="./plugin/slick-loader.min.js"></script>
+  <script src="nui://game/ui/jquery.js" type="text/javascript"></script>
+</head>
+
+<body>
+  <section id="main">
+    <div class="close-btn">
+      <span>بستن</span><img src="./imgs/i-esc.png" />
+    </div>
+    <div class="frame1">
+      <div class="popup">
+        <div class="overlay"></div>
+        <div class="p-center">
+          <img class="p-img" src="" />
+          <div class="p-right">
+            <div class="p-title">
+              <span class="title gr-text"></span><span class="p-brand"></span>
+            </div>
+            <div class="p-data">
+              <div class="p-d p-cost">
+                <span class="key">COST</span><span class="value"></span>
+              </div>
+              <div class="p-d p-boot">
+                <span class="key">SEATS</span><span class="value"></span>
+              </div>
+              <div class="p-d p-expired">
+                <span class="key">EXPIRATION</span><span class="value">12 DAYS</span>
+              </div>
+              <div class="p-d p-health">
+                <span class="key">ENGINE STATUS</span><span class="value">98%</span>
+              </div>
+            </div>
+            <div class="p-end">
+              <div class="p-driftMode">
+                <img src="./imgs/i-drift.png" /><span class="title gr-text">DRIFT MODE</span><img class="p-times"
+                  src="./imgs/i-times.png" />
+              </div>
+              <div class="p-test">
+                <div class="img"><img src="./imgs/i-eye.png" /></div>
+                <span class="title">TEST DRIVE</span>
+              </div>
+              <div class="yellow-btn" id="buyButton">
+                <img src="./imgs/i-bag2.png" /><span>خرید</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="center">
+
+        <div class="header">
+          <div class="left">
+            <div class="title gr-text">اگهی های ماشین</div>
+            <div class="stars-filter">
+              <img src="./imgs/i-star-full.png" /><span>SELECTED ADVERTISEMENTS</span>
+            </div>
+          </div>
+          <div class="right">
+            <div class="yellow-btn">
+              <img src="./imgs/i-plus.png" /><span>گذاشتن اگهی</span>
+            </div>
+          </div>
+        </div>
+        <div class="search">
+          <div class="search-input">
+            <input placeholder="Search by name" /><img src="./imgs/i-search.png" />
+          </div>
+          <div class="filters">
+            <div class="top">
+              <!-- <div class="brand dropdown">
+                  <div class="dropdown-btn">
+                    <span>ALL BRANDS</span><img src="./imgs/i-down.png" />
+                  </div>
+                  <div class="dropdown-items">
+                    <div class="item active">ALL BRANDS</div>
+                    <div class="item">PURSCHE</div>
+                    <div class="item">MUSTANG</div>
+                    <div class="item">BENZ</div>
+                  </div>
+                </div> -->
+              <div class="boot dropdown">
+                <div class="dropdown-btn">
+                  <span>SEAT</span><img src="./imgs/i-down.png" />
+                </div>
+                <div class="dropdown-items">
+                  <div class="item active">ANY SEATS</div>
+                  <div class="item">2 SEATS</div>
+                  <div class="item">4 SEATS</div>
+                  <div class="item">6 SEATS</div>
+                </div>
+              </div>
+              <!-- <div class="drift-mode">
+                  <input type="checkbox" id="driftmode" />
+                  <label for="driftmode">
+                    <div class="checkbox-icon"></div>
+                    <span>DRIFT MODE</span>
+                  </label>
+                </div> -->
+            </div>
+            <div class="colors">
+              <span>COLOR</span>
+              <div class="color-items">
+                <div class="item undefind checked" alt="anycolor"></div>
+                <div class="item white" alt="white"></div>
+                <div class="item black" alt="black"></div>
+                <div class="item red" alt="red"></div>
+                <div class="item yellow" alt="yellow"></div>
+                <div class="item light-gray" alt="light-gray"></div>
+                <div class="item blue" alt="blue"></div>
+                <div class="item purple" alt="purple"></div>
+                <div class="item pink" alt="pink"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ad-boxes"></div>
+      </div>
+    </div>
+    <div class="frame2">
+      <div class="header">
+        <div class="left">
+          <div class="title gr-text">تنظیمات اگهی</div>
+        </div>
+        <div class="right">
+          <div class="yellow-btn">
+            <img src="./imgs/i-left.png" /><span>بازگشت</span>
+          </div>
+        </div>
+      </div>
+      <div class="center">
+        <div class="preview">
+          <img class="line" src="./imgs/preview-line.svg" />
+          <div class="title">Preview Your Ad</div>
+          <div class="box">
+            <div class="box-head">
+              <div class="box-title">TITLE</div>
+            </div>
+            <div class="box-img">
+              <img class="box-zoom" src="./imgs/i-zoom.png" /><img class="box-ne" src="./imgs/image.jpg" />
+            </div>
+            <div class="box-desc"></div>
+            <div class="box-items">
+              <div class="box-view"><img src="./imgs/i-eye.png" /></div>
+              <div class="box-star"><img src="./imgs/i-star.png" /></div>
+              <div class="box-test">TEST DRIVE</div>
+              <div class="box-bag">
+                <img src="./imgs/i-bag.png" />
+                <div class="box-price">
+                  <div class="currency">$</div>
+                  <div class="price">0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ad-form">
+          <div class="form-title">
+            <input placeholder="Title" />
+            <label>اسم ماشین</label>
+          </div>
+          <div class="form-image">
+            <div class="image">
+              <input placeholder="Image URL" />
+
+              <div class="image-selector">
+                <img src="./imgs/i-img.png" />
+              </div>
+            </div>
+            <label>IMAGE URL : IMAGE 1920X1080 , PNG OR JPG</label>
+          </div>
+          <div class="form-colors">
+            <div class="colors">
+              <span>COLOR</span>
+              <div class="color-items">
+                <div class="item undefind" alt="undefind"></div>
+                <div class="item white" alt="white"></div>
+                <div class="item black" alt="black"></div>
+                <div class="item red" alt="red"></div>
+                <div class="item yellow" alt="yellow"></div>
+                <div class="item light-gray" alt="light-gray"></div>
+                <div class="item blue" alt="blue"></div>
+                <div class="item purple" alt="purple"></div>
+                <div class="item pink" alt="pink"></div>
+              </div>
+            </div>
+            <label>رنگ ماشین</label>
+          </div>
+          <div class="form-desc">
+            <textarea></textarea><span class="char-count">0/200</span>
+          </div>
+          <div class="more-detail">
+            <div class="set-price">
+              <div class="currency">$</div>
+              <input class="num" value="0" />
+            </div>
+            <div class="date">
+              <div class="date-icon"><img src="./imgs/i-date.png" /></div>
+              <span class="num">
+                <input type="number" min="1" max="10" value="3" />
+                <span>DAY</span></span>
+            </div>
+            <!-- <div class="drift-mode">
+                <input type="checkbox" id="driftmode2" />
+                <label for="driftmode2">
+                  <div class="checkbox-icon"></div>
+                  <span>DRIFT MODE</span>
+                </label>
+              </div> -->
+          </div>
+          <div class="buttons">
+            <div class="submit">
+              <img src="./imgs/i-plus-stroke.png" /><span>اضافه کردن اگهی</span>
+            </div>
+            <div class="reset">
+              <img src="./imgs/i-reload.png" /><span>RESET</span>
+            </div>
+          </div>
+        </div>
+        <div class="comssions" id="comssionsContainer">
+          <div class="comssion">
+            <div class="title">COMSSION ?</div>
+            <div class="desc">
+              Lorem ipsum dolor sit amet consectetur. A nec dolor in lobortis
+              sit enim. Eget lobortis suspendisse vitae cursus quis cras.
+              Velit in adipiscing bibendum vitae enim diam sit ullamcorper. Ut
+              adipiscing quis gravida eget viverra egestas molestie ipsum.
+              Scelerisque rhoncus cursus egestas mi donec.
+            </div>
+          </div>
+          <div class="comssion">
+            <div class="title">COMSSION ?</div>
+            <div class="desc">
+              Lorem ipsum dolor sit amet consectetur. A nec dolor in lobortis
+              sit enim. Eget lobortis suspendisse vitae cursus quis cras.
+              Velit in adipiscing bib
+            </div>
+          </div>
+          <div class="comssion">
+            <div class="title">COMSSION ?</div>
+            <div class="desc">
+              Lorem ipsum dolor sit amet consectetur. A nec dolor in lobortis
+              sit enim. Eget lobortis suspendisse vitae cursus quis cras.
+              Velit in adipiscing bibendum vitae enim diam sit ullamcorper. Ut
+              adipiscing quis gravida eget viverra egestas molestie ipsum.
+              Scelerisque rhoncus cursus egestas mi donec.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="frame3">
+      <div class="header">
+        <div class="left">
+
+          <div class="title gr-text">ماشین خود را برای فروش انتخاب کنید</div>
+        </div>
+        <div class="right">
+
+          <div class="yellow-btn">
+            <img src="./imgs/i-left.png" /><span>بازگشت</span>
+          </div>
+        </div>
+      </div>
+      <div class="center">
+        <div class="search">
+
+          <div class="search-input">
+            <input placeholder="Search by name or plate" /><img src="./imgs/i-search.png" />
+          </div>
+        </div>
+        <div class="boxes"></div>
+      </div>
+    </div>
+  </section>
+  <script src="./js/script.min.js"></script>
+  <script src="./plugin/notie.min.js"></script>
+</body>
+
+</html>

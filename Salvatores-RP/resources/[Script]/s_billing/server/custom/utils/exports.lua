@@ -1,0 +1,5 @@
+exports('PayInvoice', PayInvoice)
+exports('CancelInvoice', CancelInvoice)
+exports('CreateInvoice', function(invoiceData)
+    return CreateInvoice(nil, invoiceData)
+end)
