@@ -1,0 +1,327 @@
+ESX = nil
+TriggerEvent('esx:getSharedObject', function(obj) ESX = obj end)
+
+RegisterServerEvent('esx_customItems:remove')
+AddEventHandler('esx_customItems:remove', function(itemName)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem(itemName, 1)
+end)
+
+-- Hookah
+RegisterNetEvent('hookah:smoke', function(Players)
+    ESX.TriggerClientEvent('hookah:smoke_cl', Players, source)
+end)
+
+ESX.RegisterUsableItem('hookah', function(source)
+	TriggerClientEvent('use:hookah', source)
+end)
+
+-- Tools
+ESX.RegisterUsableItem('cigarette', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	local lighter = xPlayer.getInventoryItem('lighter')
+	if lighter.count > 0 then
+		xPlayer.removeInventoryItem('cigarette', 1)
+		TriggerClientEvent('esx_customItems:OnSmokeCigarett', source)
+	else
+		TriggerClientEvent('chatMessage', source, "[SYSTEM]", { 255, 0, 0 }," ^0Shoma baraye etefade az cigar niaz be fandak darid!")
+	end
+end)
+
+ESX.RegisterUsableItem('lockpick', function(source)
+	TriggerClientEvent('esx_customItems:useLockPickl', source)
+end)
+
+ESX.RegisterUsableItem('binoculars', function(source)
+	TriggerClientEvent('binoculars:Activate', source)
+end)
+
+ESX.RegisterUsableItem('vest50', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('vest50', 1)
+	TriggerClientEvent('esx_customItems:useArmor', source, 50)
+end)
+
+ESX.RegisterUsableItem('vest75', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('vest75', 1)
+	TriggerClientEvent('esx_customItems:useArmor', source, 75)
+end)
+
+ESX.RegisterUsableItem('vest100', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('vest100', 1)
+	TriggerClientEvent('esx_customItems:useArmor', source, 100)
+end)
+
+
+for name, data in pairs(Config.Item) do
+	ESX.RegisterUsableItem(name, function(source)
+		local xPlayer = ESX.GetPlayerFromId(source)
+		xPlayer.removeInventoryItem(name, 1)
+		if data.status then
+			for sname, value in pairs(data.status) do
+				TriggerClientEvent('esx_status:add', source, sname, value)
+			end
+		end
+		if data.masti then
+			data.masti(source)
+		end
+		TriggerClientEvent('esx_customItems:onEat', source, data)
+	end)
+end
+
+-- Snacks
+
+-- ESX.RegisterUsableItem('chips', function(source)
+-- 	local xPlayer = ESX.GetPlayerFromId(source)
+-- 	xPlayer.removeInventoryItem('chips', 1)
+-- 	TriggerClientEvent('esx_status:add', source, 'hunger', 100000)
+-- 	TriggerClientEvent('esx_customItems:onEat', source, "prop_food_chips", 'mp_player_intdrink', 'loop_bottle')
+-- end)
+
+ESX.RegisterUsableItem('scake', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('scake', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 600000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('tiramisu', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('tiramisu', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 600000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('icecream_chc', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('icecream_chc', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 600000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('icecream_lmn', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('icecream_lmn', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 600000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('icecream_vna', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('icecream_vna', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 600000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+
+ESX.RegisterUsableItem('grape', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('grape', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('apple', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('apple', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source, 'sf_prop_sf_apple_01a')
+end)
+
+ESX.RegisterUsableItem('cutted_apple', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_apple', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source, 'sf_prop_sf_apple_01a')
+end)
+
+ESX.RegisterUsableItem('banana', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('banana', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source, 'v_res_tre_banana')
+end)
+
+ESX.RegisterUsableItem('cutted_banana', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_banana', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source, 'v_res_tre_banana')
+end)
+
+ESX.RegisterUsableItem('blueberry', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('blueberry', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('carrot', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('carrot', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('cutted_carrot', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_carrot', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('corn', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('corn', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 20000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('cucumber', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cucumber', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('cutted_cucumber', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_cucumber', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('lettuce', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('lettuce', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 20000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('cutted_lettuce', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_lettuce', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 20000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('lemon', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('lemon', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 20000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('cutted_lemon', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_lettuce', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 20000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('mango', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_lettuce', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 20000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('cutted_mango', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_lettuce', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 20000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('orange', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('orange', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('cutted_orange', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_orange', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('peach', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('peach', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('cutted_peach', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_peach', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('pear', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('pear', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('cutted_pear', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_pear', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('pineapple', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('pineapple', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('cutted_pineapple', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_pineapple', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('tomato', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('tomato', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('cutted_tomato', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_tomato', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('cutted_watermelon', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_watermelon', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('strawberry', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('strawberry', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)
+
+ESX.RegisterUsableItem('cutted_strawberry', function(source)
+	local xPlayer = ESX.GetPlayerFromId(source)
+	xPlayer.removeInventoryItem('cutted_strawberry', 1)
+	TriggerClientEvent('esx_status:add', source, 'hunger', 50000)
+	TriggerClientEvent('esx_customItems:onEat', source)
+end)

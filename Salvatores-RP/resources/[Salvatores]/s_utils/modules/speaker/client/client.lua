@@ -1,0 +1,84 @@
+-- local list = {}
+-- local speaker_active = false
+-- local spamm = false
+
+-- local decorlist = { "PD", "MT", "MD", "MC", "WZ", "FBI", "TX", "JC", "GOV", "AR" }
+-- function IsGOV(vehicle)
+--     local plate = GetVehicleNumberPlateText(vehicle)
+--     for _, v in ipairs(decorlist) do
+--         if string.find(plate, v) then
+--             return true
+--         end
+--     end
+--     return false
+-- end
+
+-- local effect = CreateAudioSubmix('effect')
+-- SetAudioSubmixEffectRadioFx(effect, 1)
+-- SetAudioSubmixEffectParamInt(effect, 1, GetHashKey('default'), 1)
+-- SetAudioSubmixEffectParamFloat(effect, 1, GetHashKey('freq_low'), 300.0)
+-- SetAudioSubmixEffectParamFloat(effect, 1, GetHashKey('freq_hi'), 10000.0)
+-- AddAudioSubmixOutput(effect, 1)
+
+-- AddEventHandler('onKeyDown', function(key)
+--     if key == 'CAPITAL' then
+--         if not spamm then
+--             local ped = PlayerPedId()
+--             local veh = GetVehiclePedIsIn(ped, false)
+--             if veh ~= 0 and GetPedInVehicleSeat(veh, -1) == ped and IsGOV(veh) then
+--                 local job = ESX.PlayerData.job.name
+--                 if ESX.militaryJobs2[job] then
+--                     speaker_active = not speaker_active
+--                     TriggerServerEvent('JobSpeaker', speaker_active)
+--                     ESX.ShowNotification(speaker_active and 'Speaker On Shod' or 'Speaker Off Shod')
+--                 end
+--             end
+--             spamm = true
+--             Citizen.SetTimeout(5000, function() spamm = false end)
+--         end
+--     end
+-- end)
+
+-- AddEventHandler('exitVehicle', function(vehicle, isDriver)
+--     if speaker_active and isDriver then
+--         speaker_active = false
+--         TriggerServerEvent('JobSpeaker', false)
+--     end
+-- end)
+
+-- RegisterNetEvent('speaker:addplayer', function(src)
+--     list[src] = true
+--     TriggerEvent('pname:changePlayerSetting', src, 'nameTag', 'Speaker')
+--     TriggerEvent('pname:changePlayerSetting', src, 'distance', 100)
+--     MumbleSetSubmixForServerId(src, effect)
+-- end)
+
+-- RegisterNetEvent('speaker:removeplayer', function(src)
+--     list[src] = nil
+--     TriggerEvent('pname:changePlayerSetting', src, 'nameTag', nil)
+--     TriggerEvent('pname:changePlayerSetting', src, 'distance', nil)
+--     MumbleSetSubmixForServerId(src, -1)
+-- end)
+
+-- RegisterNetEvent('speaker:checkNearby')
+-- AddEventHandler('speaker:checkNearby', function(speakerId)
+--     local myPed = PlayerPedId()
+--     local speakerPlayer = GetPlayerFromServerId(speakerId)
+--     if NetworkIsPlayerActive(speakerPlayer) then
+--         local speakerPed = GetPlayerPed(speakerPlayer)
+--         local dist = #(GetEntityCoords(myPed) - GetEntityCoords(speakerPed))
+--         if dist < 100.0 then
+--             TriggerEvent('speaker:addplayer', speakerId)
+--         end
+--     end
+-- end)
+
+-- RegisterNetEvent('speaker:enable')
+-- AddEventHandler('speaker:enable', function(active)
+--     -- if active then
+--     --     exports["pma-voice"]:overrideProximityRange(50.0, true)
+--     -- else
+--     --     exports["pma-voice"]:clearProximityOverride()
+--     -- end
+--     MumbleSetTalkerProximity(active and 50.0 or 3.0)
+-- end)

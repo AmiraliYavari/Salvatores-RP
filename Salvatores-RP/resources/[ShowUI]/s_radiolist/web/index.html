@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Salvatores Radiolist</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .radio-list-container {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%) scale(0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            z-index: 9999;
+        }
+
+        #radio-list-header {
+            background: linear-gradient(135deg, #0a001080 0%, #05050560 100%);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.75vw;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-align: center;
+            box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .radio-list-box {
+            background: linear-gradient(135deg, #0c001180 0%, #05050560 100%);
+            border-radius: 10px;
+            padding: 8px 10px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.65vw;
+            box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            min-width: 200px;
+            max-width: 300px;
+        }
+
+        .radio-list-box.single-column {
+            display: flex;
+            flex-direction: column;
+            min-width: 120px;
+            max-width: none;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 4px 6px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.4);
+            transition: background 0.2s ease;
+        }
+
+        .radio-item:hover {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .radio-item div {
+            white-space: nowrap;
+        }
+
+        .talking {
+            color: #ff9a3b;
+            font-weight: 600;
+            background: rgba(255, 136, 0, 0.15) !important;
+        }
+
+        .soundwave {
+            display: none;
+            height: 10px;
+            width: 18px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .talking .soundwave {
+            display: flex;
+        }
+
+        .talking .soundwave span {
+            display: inline-block;
+            width: 2px;
+            margin: 0 1px;
+            background: #ff933b;
+            border-radius: 2px;
+            animation: soundwave 0.5s infinite ease-in-out alternate;
+        }
+
+        .talking .soundwave span:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .talking .soundwave span:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .talking .soundwave span:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .talking .soundwave span:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes soundwave {
+            0% {
+                height: 3px;
+            }
+
+            100% {
+                height: 10px;
+            }
+        }
+    </style>
+    <script
+        type="text/javascript"> let radioOrder = {}; function updateLayout() { let radioListBox = document.getElementById("radio-list-box"); if (radioListBox) { let itemCount = radioListBox.querySelectorAll(".radio-item").length; if (itemCount >= 2) { radioListBox.classList.remove("single-column"); } else { radioListBox.classList.add("single-column"); } } } window.addEventListener("message", function (event) { var item = event.data; if (item.radioId != null) { let radioListElem = document.getElementById("radio-list"); let radioListBox = document.getElementById("radio-list-box"); if (!radioListElem.firstChild) { let listHeader = document.createElement("div"); listHeader.id = "radio-list-header"; listHeader.textContent = "Radio " + item.channel; let listBox = document.createElement("div"); listBox.id = "radio-list-box"; listBox.className = "radio-list-box"; radioListElem.appendChild(listHeader); radioListElem.appendChild(listBox); } if (item.radioName != null) { let listItem = document.createElement("div"); listItem.id = "radio-list-item-" + item.radioId; listItem.className = "radio-item"; let textContent = document.createElement("div"); textContent.textContent = item.radioName; listItem.appendChild(textContent); let soundwave = document.createElement("div"); soundwave.className = "soundwave"; for (let i = 0; i < 5; i++) { let bar = document.createElement("span"); soundwave.appendChild(bar); } listItem.appendChild(soundwave); radioOrder[item.radioId] = document.querySelectorAll(".radio-item").length; document.getElementById("radio-list-box").appendChild(listItem); updateLayout(); } else if (item.radioTalking != null) { let listItem = document.getElementById("radio-list-item-" + item.radioId); if (listItem) { if (item.radioTalking) { listItem.classList.add("talking"); let parent = listItem.parentNode; parent.insertBefore(listItem, parent.firstChild); } else { listItem.classList.remove("talking"); let parent = document.getElementById("radio-list-box"); let items = parent.querySelectorAll(".radio-item"); let originalIndex = radioOrder[item.radioId]; if (originalIndex >= items.length) { parent.appendChild(listItem); } else { parent.insertBefore(listItem, items[originalIndex]); } } } } else { let listItem = document.getElementById("radio-list-item-" + item.radioId); if (listItem) { document.getElementById("radio-list-box").removeChild(listItem); delete radioOrder[item.radioId]; updateLayout(); } } } if (item.clearRadioList) { let radioListElem = document.getElementById("radio-list"); while (radioListElem.firstChild) { radioListElem.removeChild(radioListElem.firstChild); } radioOrder = {}; } if (item.changeVisibility) { if (item.visible == true) { document.getElementById("radio-list").style.display = "flex"; } else if (item.visible == false) { document.getElementById("radio-list").style.display = "none"; } } });</script>
+</head>
+
+<body>
+    <div class="radio-list-container" id="radio-list"></div>
+</body>
+
+</html>

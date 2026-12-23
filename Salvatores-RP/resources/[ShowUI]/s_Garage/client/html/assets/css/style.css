@@ -1,0 +1,299 @@
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    src: url('../fonts/Roboto-Medium.ttf') format('truetype');
+    font-display: swap;
+}
+
+
+@font-face {
+    font-family: 'LicensePlate';
+    src:  url('../fonts/LicensePlate.ttf') format('truetype');
+    font-style: normal;
+    font-weight: normal;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    font-family: 'Roboto', sans-serif;
+}
+
+:root {
+    --color-primary: rgba(133, 133, 133);
+    --color-white: rgba(255, 255, 255, 0.8);
+    --color-primary-low: rgba(133, 133, 133, 0.4);
+}
+
+body {
+    display: none;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.bg-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url(../imgs/bk.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    z-index: -1;
+}
+
+#main {
+    width: 17vw;
+    display: flex;
+    flex-direction: column;
+    margin-left: 3vw;
+}
+
+.header h1 {
+    font-size: 2.0vw;
+    white-space: nowrap;
+    color: var(--color-white);
+    border-bottom: 0.2vw solid var(--color-primary);
+    padding-bottom: 0.4vw;
+    width: 14.5vw;
+}
+
+.carinfo {
+    width: 100%;
+    height: 100%;
+    margin-top: 2vw;
+    border-width: 0.2vw;
+    border: 0.1vw solid var(--color-primary); 
+    border-image: linear-gradient(180deg, #ffffff 52%, transparent 72%) 1;
+    border-bottom: 0;
+    border-radius: 0.4vw;
+    background: linear-gradient( 180deg, rgba(133, 133, 133, 0.538) 26%, rgba(241, 241, 241, 0) 84%);
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+    padding: 0 0.5vw;
+}
+
+.carinfo img {
+    width: 14vw;
+}
+
+.progress-bar {
+    transition: .3s;
+}
+
+.progress {
+    position: absolute;
+    justify-content: space-between;
+    color: var(--color-white);
+    font-size: 0.7vw;
+}
+
+.progress,
+.progress-bar {
+    height: 1.1vh !important;
+}
+
+.bg-danger {
+    background-color: #ffffff!important;
+    height: 100%;
+    width: 50%;
+    margin-top: -2.3px;
+    border-radius: 0.1vw;
+    box-shadow: 1px 1px 6px #ffffff;
+}
+
+.bg-dangerr {
+    background-color: #ffffff!important;
+    height: 100%;
+    width: 50%;
+    margin-top: -2.5px;
+    border-radius: 0.1vw;
+    box-shadow: 1px 1px 6px #ffffff;
+}
+
+#car_name {
+    font-size: 1.4vw;
+    color: var(--color-white);
+    text-shadow: 1px 1px 6px var(--color-white);
+    letter-spacing: 0.1vw;
+}
+
+.progbox {
+    display: flex;
+    justify-content: space-between;
+    color: var(--color-white);
+    font-size: 0.9vw;
+    position: relative;
+    margin-bottom: 2vw;
+}
+
+.carprog {
+    position: absolute;
+    top: 1.5vw;
+    height: 0.3vw;
+    width: 100%;
+    border-radius: 0.5vw;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.proginfo {
+    height: 100%;
+    width: 50%;
+    border-radius: 0.5vw;
+    box-shadow: 1px 1px 6px var(--color-primary);
+    background-color: var(--color-primary);
+}
+
+.other-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0vw;
+}
+
+.other-info__name {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.80vw;
+    gap: 0.3vw;
+}
+
+.other-info__title {
+    color: var(--color-white);
+}
+
+.other-info__desc {
+    font-size: 1.1vw;
+    color: rgba(255, 255, 255, 0.727);
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.727);
+}
+
+.btn {
+    padding: 0.7vw 3vw;
+    background-color: var(--color-primary-low);
+    outline: 0;
+    border: 0;
+    color: var(--color-white);
+    box-shadow: 0px 0px 9px var(--color-primary);
+    cursor: pointer;
+    font-size: 0.9vw;
+}
+
+.action-btns {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 0.8vw;
+}
+
+.btn--mini {
+    background-color: #00000000;
+    box-shadow: 0px 0px 0px var(--color-primary);
+    padding: 0.5vw;
+    position: absolute;
+    border-radius: 0.5vw;
+    left: 18.0vw;
+    top: 12vw;
+}
+
+.btn--mini img {
+    width: 1vw;
+    height: auto;
+}
+
+.impounddisable {
+    background-color: #ff080096 !important;
+    box-shadow: 0px 0px 9px #85858596;
+    visibility: hidden;
+}
+
+.btn--main {
+    width: 100%;
+    background-color: var(--color-primary);
+    padding: 1vw 0;
+}
+
+.disable {
+    cursor: none;
+    background-color: #787878a1;
+    box-shadow: 0px 0px 9px #787878a1;
+}
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+    color: var(--color-white);
+    font-size: 1vw;
+    width: 19vw;
+    margin-top: 2vw;
+    margin-left: -0.2vw;
+}
+
+.footer__infos {
+    display: flex;
+    gap: 2vw;
+}
+
+.footer__info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer__info__title {
+    font-size: 0.8vw;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer__info__desc {
+    font-size: 1.3vw;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer__info__desc span {
+    color: rgba(255, 255, 255, 0.727);
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.727);
+}
+
+#platecar {
+    font-size: 1.9vw;
+    margin-top: 1.3vw;
+    margin-left: 0.3vw;
+    font-weight: 900;
+    color: #060081;
+    letter-spacing: 0.2vw;
+    font-family: 'LicensePlate';
+}
+
+#impound span {
+    font-weight: 900;
+    color: rgb(0, 255, 21);
+    text-shadow: 1px 1px 3px rgba(60, 255, 0, 0.727);
+}
+
+#mashinhayedakhelimpound {
+    color: rgb(255, 255, 255);
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.727);
+}
+
+.plate {
+    height: 4vw;
+    z-index: 11;
+    margin-left: 1vw;
+    filter: drop-shadow(2px 4px 6px black);
+    background-image: url('../imgs/plate.webp');
+    width: 8vw;
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4vw;
+    margin-top: 0.4vw;
+}

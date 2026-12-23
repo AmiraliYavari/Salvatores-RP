@@ -1,0 +1,93 @@
+.dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 400px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  background: rgba(40, 40, 40, 0.89);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-family: sans-serif;
+  color: #f1f1f1;
+  animation: fadeIn 0.5s ease;
+  overflow: hidden;
+}
+
+.dialog.big {
+  height: auto;
+}
+
+.dialog .head {
+  font-size: 18px;
+  text-align: center;
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(to bottom, rgba(60, 60, 60, 0.5), rgba(30, 30, 30, 0.1));
+  letter-spacing: 1px;
+}
+
+.dialog .text {
+  text-align: center;
+  font-size: 14px;
+  padding: 10px 20px;
+  color: #ccc;
+}
+
+.dialog input[type="text"],
+.dialog textarea {
+  width: 90%;
+  margin: 10px auto;
+  display: block;
+  padding: 12px;
+  font-size: 14px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+.dialog input[type="text"]:focus,
+.dialog textarea:focus {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.dialog textarea {
+  height: 100px;
+  resize: none;
+}
+
+.dialog button {
+  width: 45%;
+  margin: 10px 2.5%;
+  padding: 12px 0;
+  font-size: 14px;
+  font-family: "Verdana", "Geneva", sans-serif;
+  background: rgba(100, 100, 100, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.dialog button:hover {
+  background: rgba(200, 200, 200, 0.15);
+  transform: translateY(-2px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}

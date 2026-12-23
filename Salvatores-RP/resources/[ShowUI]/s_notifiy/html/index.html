@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salvatores Notify</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="notification-settings">
+        <picture class="notification-box " data-type="top-left">
+            <img src="./assets/settings/notification-box.png">
+        </picture>
+        <picture data-type="top-center" class="notification-box">
+            <img src="./assets/settings/notification-box.png">
+        </picture>
+        <picture data-type="top-right" class="selected-notification-box notification-box">
+            <img src="./assets/settings/notification-box.png">
+        </picture>
+        <picture class="notification-box" data-type="bottom-left">
+            <img src="./assets/settings/notification-box.png">
+        </picture>
+        <picture class="notification-box" data-type="bottom-center">
+            <img src="./assets/settings/notification-box.png">
+        </picture>
+        <picture class="notification-box" data-type="bottom-right">
+            <img src="./assets/settings/notification-box.png">
+        </picture>
+        <div class="settings-center">
+            <div class="settings-buttons">
+                <div class="settings-button toggle-sound">
+                    Disable Sound
+                </div>
+                <div class="settings-button toggle-visibility">
+                    Hide Notify
+                </div>
+            </div>
+            <p class="settings-text">Please select a position to adjust notification position.</p>
+            <div class="settings-close">
+                <img src="./assets/settings/x.png">
+            </div>
+        </div>
+    </div>
+    <div class="notification-container">
+    </div>
+</body>
+<script src="./lib/anime.min.js"></script>
+<script src="./lib/progressbar.js"></script>
+<script src="./jquery-3.6.1.min.js"></script>
+<script src="./index.js"></script>
+
+</html>

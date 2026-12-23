@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salvatores</title>
+  <link rel="stylesheet" href="main.css" />
+</head>
+
+<body>
+  <main>
+    <div class="createSide-wrapper">
+      <div class="createSide" style="display: flex">
+        <div class="createMenu">
+          <div class="giveawayTitleCreate">Create Giveaway</div>
+          <h2 class="createTitle">
+            Create Giveaway
+            <p>لطفا برای ساخت قرعه کشی اطلاعات زیر را کامل کنید</p>
+          </h2>
+          <div class="createBottomSide">
+            <div class="custom-select">
+              <select>
+                <option value="1">Item</option>
+                <!-- <option value="2">Car</option> -->
+                <option value="3">Money</option>
+                <option value="4">Weapon</option>
+              </select>
+              <i>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1em" height="1em"
+                  fill="currentColor">
+                  <path
+                    d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.118l154.745-154.745c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z" />
+                </svg>
+              </i>
+            </div>
+            <div class="input-wrapper">
+              <input type="text" id="modern-input" placeholder="Name Item" />
+            </div>
+            <div class="input-wrapper">
+              <input type="text" id="itemLabel" placeholder="Title" />
+            </div>
+            <div class="input-wrapper">
+              <input type="number" id="itemAmount" placeholder="Number" />
+            </div>
+            <div class="input-wrapper">
+              <input type="number" id="winnerAmount" placeholder="Number Winner" />
+            </div>
+            <div class="inputMenu2">
+              <div class="numberPlayerInput">
+                تعداد شرکت‌کنندگان
+                <div class="numberPlayer">
+                  <div class="numberPlayerArrow" id="joinMinus">
+                    <i>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1em" height="1em"
+                        fill="currentColor">
+                        <path
+                          d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z" />
+                      </svg>
+                    </i>
+                  </div>
+                  <input id="numPlayers" value="1">
+                  <div class="numberPlayerArrow" id="joinUp">
+                    <i>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1em" height="1em"
+                        fill="currentColor">
+                        <path
+                          d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z" />
+                      </svg>
+                    </i>
+                  </div>
+                </div>
+              </div>
+              <div class="numberPlayerInput">
+                مدت زمان قرعه‌کشی
+                <div class="numberPlayer" style="
+                      color: rgba(67, 211, 242, 0.63);
+                      border: 0.0521vw solid rgba(67, 211, 242, 0.11);
+                      background: rgba(67, 211, 242, 0.12);
+                    ">
+                  <div class="numberPlayerArrow" id="timeMinus">
+                    <i>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1em" height="1em"
+                        fill="currentColor">
+                        <path
+                          d="M416 208H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z" />
+                      </svg>
+                    </i>
+                  </div>
+                  <input id="numTime" value="1">
+                  <div class="numberPlayerArrow" id="timeUp">
+                    <i>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1em" height="1em"
+                        fill="currentColor">
+                        <path
+                          d="M416 208H272V64c0-17.67-14.33-32-32-32h-32c-17.67 0-32 14.33-32 32v144H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h144v144c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32V304h144c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32z" />
+                      </svg>
+                    </i>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="price-input">
+              <input type="number" id="price-modern" placeholder="Enter Price..." />
+            </div>
+          </div>
+          <div class="createButton">
+            <i>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em"
+                fill="currentColor">
+                <path
+                  d="M290.74 93.24L419.5 222c12.5 12.5 12.5 32.76 0 45.25l-9.37 9.37c-12.5 12.5-32.76 12.5-45.25 0L236 173.37l-27.31 27.31-92.97 92.97c-7.62 7.62-13.5 17.32-16.3 28.09l-18.28 72.31c-2.79 11.04 1.08 22.63 10.46 32.01l44.83 44.83c9.38 9.38 20.97 13.25 32.01 10.46l72.31-18.28c10.77-2.8 20.47-8.68 28.09-16.3l92.97-92.97 27.31-27.31 145.37-145.37c18.75-18.75 18.75-49.14 0-67.88l-60.7-60.7c-18.75-18.75-49.14-18.75-67.88 0L290.74 93.24zM124.1 395.9l-27.3-27.3 77.78-77.78 27.3 27.3-77.78 77.78z" />
+              </svg>
+            </i>
+            Start
+          </div>
+          <img src="./img/chracter.png" alt="" class="createBg" />
+          <div class="exitBox">
+            <i>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" width="1em" height="1em"
+                fill="currentColor">
+                <path
+                  d="M231.6 256l107.72-107.72c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L164.88 189.28 57.16 81.56c-12.28-12.28-32.19-12.28-44.48 0L-9.56 103.8c-12.28 12.28-12.28 32.19 0 44.48L98.16 256-9.56 363.72c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.19 12.28 44.48 0l107.72-107.72 107.72 107.72c12.28 12.28 32.19 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L231.6 256z" />
+              </svg>
+            </i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="continueMenu-wrapper">
+      <div class="giveawayMenu continueMenu" style="display: flex">
+        <div class="leftSide">
+          <div class="giftTitle">
+            <h2>TOYOTA COROLLA</h2>
+            <h3>Giveaway</h3>
+          </div>
+          <div class="giftInfoBox">
+            <div class="playerBox">
+              <div></div>
+              <h2 class="playerText">
+                <span>0</span>
+                <p class="maxPlayers">/ 500</p>
+              </h2>
+            </div>
+            <div class="timeBox">
+              <i>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em"
+                  fill="currentColor">
+                  <path
+                    d="M256 8C119.03 8 8 119.03 8 256s111.03 248 248 248 248-111.03 248-248S392.97 8 256 8zm0 448c-110.28 0-200-89.72-200-200S145.72 56 256 56s200 89.72 200 200-89.72 200-200 200zm93.66-218.34l-96-56c-6.18-3.61-13.82-1.57-17.43 4.61l-8 13.72c-3.61 6.18-1.57 13.82 4.61 17.43l80 46.67V384c0 7.72 6.28 14 14 14h16c7.72 0 14-6.28 14-14V237.66c0-6.18-3.61-12-9.66-14.66z" />
+                </svg>
+              </i>
+              <p class="timeP">00:00</p>
+              <div class="timeLine"></div>
+            </div>
+            <div class="focusBox">
+              <img src="./img/mouse.png" alt="" class="focusImg" />/Focus
+            </div>
+          </div>
+        </div>
+        <div class="joinButton">
+          <svg width="1.4583vw" height="1.4583vw" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="icon-park-solid:click">
+              <g id="Mask group">
+                <mask id="mask0_90_57" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="1" y="1" width="25"
+                  height="25">
+                  <g id="Group">
+                    <g id="Group_2">
+                      <path id="Vector" d="M14 2.33334V7.00001" stroke="white" stroke-width="2.33333"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                      <path id="Vector_2" fill-rule="evenodd" clip-rule="evenodd"
+                        d="M12.8335 12.8333L24.5002 15.1667L21.0002 17.5L24.5002 21L21.0002 24.5L17.5002 21L15.1668 24.5L12.8335 12.8333Z"
+                        fill="white" stroke="white" stroke-width="2.33333" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path id="Vector_3"
+                        d="M22.2497 5.75052L18.9497 9.05044M5.75066 22.2495L9.05058 18.9496M2.3335 14H7.00016M5.75066 5.75052L9.05058 9.05044"
+                        stroke="white" stroke-width="2.33333" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                  </g>
+                </mask>
+                <g mask="url(#mask0_90_57)">
+                  <path id="Vector_4" d="M0 0H28V28H0V0Z" />
+                </g>
+              </g>
+            </g>
+          </svg>
+          ENTER
+          <h2 class="joinCoss">$2500</h2>
+        </div>
+        <div class="giveawayTitle">
+          GIVEAWAY
+          <div class="arrow">
+            <i>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1em" height="1em"
+                fill="currentColor">
+                <path
+                  d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.118l154.745-154.745c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z" />
+              </svg>
+            </i>
+          </div>
+        </div>
+        <img src="./img/gift.png" alt="" class="menuGift" />
+      </div>
+    </div>
+    <div class="Menu-wrapper">
+      <div class="giveawayMenu Menu">
+        <div class="leftSide">
+          <h2 class="winnerTitle">
+            Winner,
+            <p>Haj Mmd</p>
+          </h2>
+          <h2 class="winnerSubTitle">
+            Congratulations!
+            <p>HONDA CBR 1000RR</p>
+          </h2>
+        </div>
+        <img src="./img/gift.png" alt="" class="menuGift" />
+      </div>
+    </div>
+  </main>
+
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/anime.min.js"></script>
+  <script src="js/jquery-ui.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

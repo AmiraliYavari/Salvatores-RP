@@ -1,0 +1,91 @@
+ConfigGPS = {}
+
+ConfigGPS.JobList = {
+    ['police'] = true,
+    ['mt'] = true,
+    ['sheriff'] = true,
+    ['army'] = true,
+    ['fbi'] = true,
+    ['government'] = true,
+    ['justice'] = true,
+    ['ambulance'] = true,
+    ['taxi'] = true,
+    ['mechanic'] = true,
+    ['weazel'] = true,
+}
+
+ConfigGPS.ColorIndex = {
+    ['police'] = 29,
+    ['mt'] = 50,
+    ['sheriff'] = 28,
+    ['army'] = 25,
+    ['fbi'] = 40,
+    ['government'] = 11,
+    ['justice'] = 11,
+    ['ambulance'] = 6,
+    ['taxi'] = 46,
+    ['mechanic'] = 47,
+    ['weazel'] = 10,
+}
+
+ConfigGPS.JobAccess = {
+    ["ambulance"] = {
+        ["ambulance"] = true,
+        ["police"] = true,
+        ["mt"] = true,
+        ["sheriff"] = true,
+        ["army"] = true,
+    },
+    ["police"] = {
+        ["police"] = true,
+        ["mt"] = true,
+        ["sheriff"] = true,
+        ["army"] = true,
+        ["ambulance"] = true,
+    },
+    ["sheriff"] = {
+        ["sheriff"] = true,
+        ["police"] = true,
+        ["mt"] = true,
+        ["army"] = true,
+        ["ambulance"] = true,
+    },
+    ["mt"] = {
+        ["mt"] = true,
+        ["police"] = true,
+        ["sheriff"] = true,
+        ["army"] = true,
+        ["ambulance"] = true,
+    },
+    ["army"] = {
+        ["army"] = true,
+        ["mt"] = true,
+        ["police"] = true,
+        ["sheriff"] = true,
+        ["ambulance"] = true,
+    },
+    ["justice"] = {
+        ["justice"] = true,
+        ["police"] = true,
+        ["mt"] = true,
+        ["sheriff"] = true,
+        ["army"] = true,
+        ["ambulance"] = true,
+        ["fbi"] = true,
+        ["taxi"] = true,
+        ["mechanic"] = true,
+        ["weazel"] = true,
+    },
+    ["fbi"] = {
+        ["fbi"] = true,
+        ["justice"] = true,
+        ["police"] = true,
+        ["mt"] = true,
+        ["sheriff"] = true,
+        ["army"] = true,
+        ["ambulance"] = true,
+        ["taxi"] = true,
+        ["mechanic"] = true,
+        ["weazel"] = true,
+    },
+}

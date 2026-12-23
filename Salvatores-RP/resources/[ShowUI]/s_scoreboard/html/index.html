@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+
+  <title>Salvatores Scoreboard</title>
+</head>
+
+<body>
+  <div id="scoreboard" class="f10 hidden">
+    <header class="main-header">
+      <div class="header-logo">
+        <img class="brand-logo" src="img/logo.png" alt="Salvatores RP" />
+      </div>
+
+      <div class="header-left-content">
+        <div class="search-container">
+          <div class="search">
+            <input id="search-input" class="search-input" type="text" placeholder="Search ..." />
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+        </div>
+
+        <div class="bottom-section">
+          <nav class="tabs">
+            <button class="tab" type="button" data-tab="jobs">
+              <i class="fa-solid">
+                <!-- svg -->
+                <svg width="16" height="14" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink">
+                  <rect width="16" height="14" fill="url(#pattern0_10_236)" />
+                  <defs>
+                    <pattern id="pattern0_10_236" patternContentUnits="objectBoundingBox" width="1" height="1">
+                      <use xlink:href="#image0_10_236" transform="scale(0.0625 0.0714286)" />
+                    </pattern>
+                    <image id="image0_10_236" width="16" height="14" preserveAspectRatio="none"
+                      xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAOCAYAAAAmL5yKAAABe0lEQVR4AZxRO0jDUBR9nyoIgkl0VCiKUnEruLnoIogOBXEURxcX3RQUQYpii+KgxUHr4OCgDs5NV8FVkYIgFhVB2xRH7XvPc+PShnZIwz3czzvnvJtEsCZPrmwv5kvOFfINcJ3zrKVG1IYG+a/uGGfsyHAzitwPxLnhB7lKVzxo4hu4njWP21YIbslZ1kLvEhHCDExSyId+r0WSzonnw7MWhFu2L5jhZ0QkMG7SEEyTwDC2hZtPkLepBybpnHg+DD+lDeZw0HKQQctiEgqsEkWxChSBMPGO19mgDRJayctx24vi4w3AYQ14ARrFK0TrUqoh8Htx+bnghu8JqQpu2SlIJRNVJbMTzr+ZMXyTc3MHpySJMO/TP+3HWosp17MfuBZPtME3CAzEQTimIlK94c88Ci1mhdDZT6syJg3PqGpkBvN70fb7AeN9/Klh0pEBairrEEO3A+Jzj2dXFDdFrJ7GbASoi2YGtaSO2iZYk0FncBimJ4PbMIIg9w8AAP//kWPC/AAAAAZJREFUAwDVuZ6lJBkXqQAAAABJRU5ErkJggg==" />
+                  </defs>
+                </svg>
+              </i>
+              شغل ها
+            </button>
+
+            <button class="tab" type="button" data-tab="robs">
+              <i class="fa-solid">
+                <!-- svg -->
+                <svg width="18" height="14" viewBox="0 0 18 14" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink">
+                  <rect width="18" height="14" fill="url(#pattern0_10_252)" />
+                  <defs>
+                    <pattern id="pattern0_10_252" patternContentUnits="objectBoundingBox" width="1" height="1">
+                      <use xlink:href="#image0_10_252" transform="scale(0.0555556 0.0714286)" />
+                    </pattern>
+                    <image id="image0_10_252" width="18" height="14" preserveAspectRatio="none"
+                      xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAOCAYAAAAi2ky3AAABlklEQVR4AayQzStEYRTGzzmjQclC2VzuiJWsMFslZUnKV2F8LHytZec/IOVroWQhe4mNlShlc83ExsKIGXcuNgpJyD2eGU1Nd66FeDu/3vM+556ne46EKhvHQKSqItxiGvUdIaOx/VdUhrerjPC0kNIt2FTSfWbZJqadX6HaoaxzkkyV7tE/HDGNpy74vILnvyABkXuMNcXEfV5g3I+xB5hphIhGVd1B5MPpPBdVHRf9eE/AoFWZlmG4lAs+Xse+NlRplolWmGUR+WomT7+zMM9L4v7sKqAyQ6rVaKzx8Ib3A7BUuRMG10S898nakwXmvUzaLYRz5VgXuN6BN7Zc/mzGeOdJ5+RIie5YecG2Y4dZrm3rIJGKHWeMTLOhCQ5B4I2yggJ+QfNuyAgvoWgmHOsUd15kjERlMq/yLdS6H4E1ZZ0i1hoVHoLsgryQ8vK6Emy9N68CwWUaDRY/RpJOdCiZirbd3JxcQvYNKQoWRlAJAG84th09i8fj6YX7/kVugzDJBPkfy1/2V7EjrfctMcV89R/ELwAAAP//BzStFQAAAAZJREFUAwC3R8aFQ2CBbwAAAABJRU5ErkJggg==" />
+                  </defs>
+                </svg>
+              </i>
+              راب ها
+            </button>
+
+            <button class="tab" type="button" data-tab="gangs">
+              <i class="fa-solid">
+                <!-- svg -->
+                <svg width="13" height="17" viewBox="0 0 13 17" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink">
+                  <rect width="13" height="17" fill="url(#pattern0_10_244)" />
+                  <defs>
+                    <pattern id="pattern0_10_244" patternContentUnits="objectBoundingBox" width="1" height="1">
+                      <use xlink:href="#image0_10_244" transform="scale(0.0769231 0.0588235)" />
+                    </pattern>
+                    <image id="image0_10_244" width="13" height="17" preserveAspectRatio="none"
+                      xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAARCAYAAAAG/yacAAACkElEQVR4AVxSXUhUQRQ+M3ev/9q9dxUJwqKiCCyCCCNIy/6DHopCzAezniv6AXspe6mMgiIIQyEjikCIfFAof3YRBCnoJcICIyjqwVbvXbefXffuzOmbJSS7zHdn5pzvO/PNYST9943NRNfFfbcr5rsJgIHUaOD0jPnu+j4my9AXieKBs0JJ3cVEJ5GsBMwoFyxaFdHN6tnoGhNYJCIW7QhuAWzg32H2u3OW2hv/XlW2ILrCJEnwKjALARxGBliSxs+spdRyuVWcLpYI5EcHEbOWZp+CnX4EXwMZFIoJogGsSUutFAs2JLMnIYiF4Pf436FUxTHM3SAPg9NObnAYpEdCy0nKFGUWRAiaSr0gplRFaiX8/AC+gLjU+lnmIv9BC55KVCWyeREzgUtUGNpTsNMgBb9DYD8TDeL0M7nQ/gzRRlLW9CRRLi8amq4uic96+9Bu56+VTogP4W4PmUU9rN4KswUn7EiutCHp1OdFlh1ugPfHSnBnZG5JORpyD5WHIJzHac9xavee6unfmsVVFHkhh323Rki9GqQ0cDRkcXA+OjvT6AVNQM1OL2je7vnf4r7XhgKbwSFpEV2AjRvYmMsqWLlWnHQuwu6yOFMklqhcG/O98zj1MjjG2bzEZhQV7oJ8GsEjmB9gf4ClPse+d4kt9RTNaBFEPeC2IX9WiqTzkkO7NxvJ9WfcYMS21G3caYK0bIG4GeQKOBmA4MmvdMmIUFafpIrUdWmHo7ayRooCdyjU8g0qb0JjOgosVQfRcZK6zjSgtCg9yJHchES1cdj6iGQt5nokx7TUrWjA/W3OXLDDC8YjgpvwYt4ivxWolY1R/xlepLnkVwRe4QV07nLmPmG9MIxYZe1TCJj3mPwDAAD//3/nesQAAAAGSURBVAMAPH8hHbyreiAAAAAASUVORK5CYII=" />
+                  </defs>
+                </svg>
+              </i>
+              گنگ ها
+            </button>
+
+            <button class="tab" type="button" data-tab="gangs2">
+              <i class="fa-solid">
+                <!-- svg -->
+                <svg width="13" height="17" viewBox="0 0 13 17" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink">
+                  <rect width="13" height="17" fill="url(#pattern0_10_244)" />
+                  <defs>
+                    <pattern id="pattern0_10_244" patternContentUnits="objectBoundingBox" width="1" height="1">
+                      <use xlink:href="#image0_10_244" transform="scale(0.0769231 0.0588235)" />
+                    </pattern>
+                    <image id="image0_10_244" width="13" height="17" preserveAspectRatio="none"
+                      xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAARCAYAAAAG/yacAAACkElEQVR4AVxSXUhUQRQ+M3ev/9q9dxUJwqKiCCyCCCNIy/6DHopCzAezniv6AXspe6mMgiIIQyEjikCIfFAof3YRBCnoJcICIyjqwVbvXbefXffuzOmbJSS7zHdn5pzvO/PNYST9943NRNfFfbcr5rsJgIHUaOD0jPnu+j4my9AXieKBs0JJ3cVEJ5GsBMwoFyxaFdHN6tnoGhNYJCIW7QhuAWzg32H2u3OW2hv/XlW2ILrCJEnwKjALARxGBliSxs+spdRyuVWcLpYI5EcHEbOWZp+CnX4EXwMZFIoJogGsSUutFAs2JLMnIYiF4Pf436FUxTHM3SAPg9NObnAYpEdCy0nKFGUWRAiaSr0gplRFaiX8/AC+gLjU+lnmIv9BC55KVCWyeREzgUtUGNpTsNMgBb9DYD8TDeL0M7nQ/gzRRlLW9CRRLi8amq4uic96+9Bu56+VTogP4W4PmUU9rN4KswUn7EiutCHp1OdFlh1ugPfHSnBnZG5JORpyD5WHIJzHac9xavee6unfmsVVFHkhh323Rki9GqQ0cDRkcXA+OjvT6AVNQM1OL2je7vnf4r7XhgKbwSFpEV2AjRvYmMsqWLlWnHQuwu6yOFMklqhcG/O98zj1MjjG2bzEZhQV7oJ8GsEjmB9gf4ClPse+d4kt9RTNaBFEPeC2IX9WiqTzkkO7NxvJ9WfcYMS21G3caYK0bIG4GeQKOBmA4MmvdMmIUFafpIrUdWmHo7ayRooCdyjU8g0qb0JjOgosVQfRcZK6zjSgtCg9yJHchES1cdj6iGQt5nokx7TUrWjA/W3OXLDDC8YjgpvwYt4ivxWolY1R/xlepLnkVwRe4QV07nLmPmG9MIxYZe1TCJj3mPwDAAD//3/nesQAAAAGSURBVAMAPH8hHbyreiAAAAAASUVORK5CYII=" />
+                  </defs>
+                </svg>
+              </i>
+              گنگ ترند
+            </button>
+
+            <button class="tab" type="button" data-tab="businesses">
+              <i class="fa-solid">
+                <!-- svg -->
+                <svg width="17" height="15" viewBox="0 0 17 15" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink">
+                  <rect width="17" height="15" fill="url(#pattern0_10_240)" />
+                  <defs>
+                    <pattern id="pattern0_10_240" patternContentUnits="objectBoundingBox" width="1" height="1">
+                      <use xlink:href="#image0_10_240" transform="scale(0.0588235 0.0666667)" />
+                    </pattern>
+                    <image id="image0_10_240" width="17" height="15" preserveAspectRatio="none"
+                      xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAPCAYAAAACsSQRAAACUElEQVR4AYxTTWhTQRCemX1RQ5XmpRqth6K09CD4hyd70ohH6UWwKl70IF4FEcWingTx76rQgwpCBS8BsQXTqIgnbb0I/oDgqWBJ8qCBmubtjt9uAyUthYb5mG9mdmdmZ/KE2r+pWvwX0Mn5zYVyLZ4Gn63Uc7ugG4BO1XP7oceBBcRPQ78Gfr1PuneHJJVq/gJybQOctDJNJtoDvkXTaCN0F0CqvFOJFsE3IX6ElafBB6yTkZCExF2Ew8sbEdcP4i9bNjYDviSsO0i5umTQoCX60OZXpJx096PKgHeg0oQ4Oe45YFWcTwZKJMoFFKgHg6gvjdIvbR6LWHMQRgyQsH5EoqLngHPWbIAOoqzbQRLAS69DFpAU8AV0+WAaLTBR1gfQuhVj/QyCiRk00XErGESSRcvgDQDF06iEKqPAeZNpLRprTiHwWI0dYnF/2D+P9SZF6X0nboJYHzjlE1a5zzgZYqJ7crQw18BGHqmT75j059TY0Yy4a2TNOWxnFhezOPgMvCxWXjonY5hNLzYy41jPoNsn4EQapWOYxyd0kAcutZzU2FcnipCgpMq/4d9HTIdw7hue+hS2oPsb1pqfAoOYib0GqjhwGZdug18F7gBefHwSZBwo4UmvoF8A8wCFJJ4EsL4r9tQeHuup3Srm63eB68FP1PwX14dhjwDDxTg5CX0WsedAZxKsF+LdqxBWudKLjsO2OjpBz5CVR4PdlU1yh/33g+/pgMfbua2DTLTXRzuSeMdaQNUK5vUVesYDW/mB2YQ/ZkjiEF3r8nr8/wEAAP//0KoHEQAAAAZJREFUAwAOzv5Hrwu/FwAAAABJRU5ErkJggg==" />
+                  </defs>
+                </svg>
+              </i>
+              بیزنس ها
+            </button>
+          </nav>
+
+          <div class="topbar-left-wrapper">
+            <div class="topbar-left">
+              <div class="pill">
+                <span class="pill-value" id="date-text">10/1000</span>
+                <span class="pill-label">پلیرها</span>
+              </div>
+
+              <button class="iconbtn" type="button" title="Players">
+                <i class="fa-solid fa-user-group"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="view active" data-view="jobs">
+        <div class="jobs-grid" id="job-list"></div>
+      </section>
+
+      <section class="view" data-view="robs">
+        <div class="robs-wrap">
+          <div class="robs-grid" id="rob-list"></div>
+        </div>
+      </section>
+
+      <section class="view view-table" data-view="gangs">
+        <div class="gangs-wrap">
+          <div class="gang-container">
+            <table class="gang-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>لوگو</th>
+                  <th>گنگ</th>
+                  <th>لول</th>
+                  <th>ایکس پی</th>
+                  <th>اعضا</th>
+                  <th>کیچر های برده شده</th>
+                </tr>
+              </thead>
+              <tbody id="gang-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view view-table" data-view="gangs2">
+        <div class="gangs-wrap">
+          <div class="gang-container">
+            <table class="gang-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>لوگو</th>
+                  <th>گنگ</th>
+                  <th>لول</th>
+                  <th>پوینت</th>
+                </tr>
+              </thead>
+              <tbody id="gang-body2"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-view="businesses">
+        <div class="businesses-wrap">
+          <div class="businesses-grid" id="business-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="content-spacer"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

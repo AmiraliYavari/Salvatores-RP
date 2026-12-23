@@ -1,0 +1,11 @@
+-- RegisterServerEvent('JobSpeaker')
+-- AddEventHandler('JobSpeaker', function(toggle)
+--     local src = source
+--     if toggle then
+--         TriggerClientEvent('speaker:checkNearby', -1, src)
+--         TriggerClientEvent('speaker:enable', src, true)
+--     else
+--         TriggerClientEvent('speaker:removeplayer', -1, src)
+--         TriggerClientEvent('speaker:enable', src, false)
+--     end
+-- end)
