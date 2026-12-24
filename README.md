@@ -84,5 +84,5 @@ Need help or found a problem?
 ---
 
 <p align="center">
-  <b>Salvatores Roleplay - Developed by Haj Mmd</b>
+  <b>Salvatores Roleplay - Created & Developed by Haj Mmd</b>
 </p>
