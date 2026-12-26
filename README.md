@@ -1,4 +1,10 @@
 <div align="center">
+
+[فارسی](README.fa.md) | [English](README.md)
+
+</div>
+
+<div align="center">
   <a href="Salvatores-RP/sl-logo.png"><img src="Salvatores-RP/sl-logo.png" width="112" height="112" alt="Salvatores logo" /></a>
 
   <h1>Salvatores RolePlay Source Code</h1>
